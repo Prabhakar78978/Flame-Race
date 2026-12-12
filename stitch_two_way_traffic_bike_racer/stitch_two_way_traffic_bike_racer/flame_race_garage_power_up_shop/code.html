@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FLAME RACE — Garage &amp; Power-Up Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'gold': '#FFB800',
+        'asphalt': '#23262B',
+        'light-primary': '#9E001F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C8102E',
+        'light-on-primary-container': '#FFDAD8',
+        'light-secondary': '#006E24',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#70FF82',
+        'light-on-secondary-container': '#007527',
+        'light-tertiary': '#005468',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006E87',
+        'light-on-tertiary-container': '#B6EBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#281717',
+        'light-surface': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E8',
+        'light-surface-container-high': '#FFE1E0',
+        'light-surface-container-highest': '#FBDBDA',
+        'light-on-surface': '#281717',
+        'light-on-surface-variant': '#5C403F',
+        'light-outline': '#906F6E',
+        'light-outline-variant': '#E5BDBB',
+        'dark-primary': '#FFB3B1',
+        'dark-on-primary': '#680011',
+        'dark-primary-container': '#C8102E',
+        'dark-on-primary-container': '#FFDAD8',
+        'dark-secondary': '#51E169',
+        'dark-on-secondary': '#00390F',
+        'dark-secondary-container': '#00B040',
+        'dark-on-secondary-container': '#003A0F',
+        'dark-tertiary': '#82D1ED',
+        'dark-on-tertiary': '#003543',
+        'dark-tertiary-container': '#006E87',
+        'dark-on-tertiary-container': '#B6EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1F0F0F',
+        'dark-on-background': '#FBDBDA',
+        'dark-surface': '#1F0F0F',
+        'dark-surface-container-lowest': '#190A0A',
+        'dark-surface-container-low': '#281717',
+        'dark-surface-container': '#2C1B1B',
+        'dark-surface-container-high': '#382525',
+        'dark-surface-container-highest': '#43302F',
+        'dark-on-surface': '#FBDBDA',
+        'dark-on-surface-variant': '#E5BDBB',
+        'dark-outline': '#AC8887',
+        'dark-outline-variant': '#5C403F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Barlow Condensed"', 'sans-serif'],
+        'body': ['"Lexend"', 'sans-serif'],
+        'label': ['"Lexend"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['22px', { lineHeight: '28px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['16px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Lexend:wght@400;600&amp;family=Red+Hat+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="d828cab90c8e6655===
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .stage-frame {
+      width: 100%;
+      min-height: 100vh;
+    }
+    @media (min-width: 768px) {
+      .stage-frame {
+        max-width: 1152px;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        min-height: 0;
+        max-height: 92vh;
+        overflow-y: auto;
+      }
+    }
+  ">
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .stage-frame {
+      width: 100%;
+      min-height: 884px;
+    }
+    @media (min-width: 768px) {
+      .stage-frame {
+        max-width: 1152px;
+        aspect-ratio: 16 / 9;
+        height: auto;
+        min-height: 0;
+        max-height: 813px;
+        overflow-y: auto;
+      }
+    }
+  </style>
+</head>
+<body class="bg-asphalt text-light-on-surface font-body min-h-[884px] flex items-center justify-center" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <main class="stage-frame flex flex-col gap-md p-md pb-xl bg-light-surface md:rounded-lg md:border-2 md:border-light-outline-variant md:shadow-xl">
+    <!-- Top Header -->
+    <header class="flex items-center justify-between gap-sm md:max-w-3xl md:mx-auto md:w-full">
+      <div class="flex items-center gap-sm">
+        <a href="../apex-lane-race/ApexLaneRace.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to race" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">FLAME RACE</h1>
+          <p class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">GARAGE &amp; POWER-UP SHOP</p>
+        </div>
+      </div>
+
+      <!-- Coin Balance -->
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="px-md py-sm rounded-md bg-light-surface-container-lowest text-light-on-surface border-2 border-light-outline-variant shadow-sm flex items-center gap-xs">
+        <span class="material-symbols-outlined text-title-md text-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+        <span id="coinBalance" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">500</span>
+      </div>
+    </header>
+
+    <!-- Tabs: Bike Garage vs Power-Up Shop -->
+    <nav class="grid grid-cols-2 gap-sm p-xs rounded-md bg-light-surface-container border border-light-outline-variant md:max-w-3xl md:mx-auto md:w-full">
+      <button id="tabGarage" type="button" class="py-sm px-md rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Bike Garage</span>
+      </button>
+      <button id="tabShop" type="button" class="py-sm px-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Power-Up Shop</span>
+      </button>
+    </nav>
+
+    <!-- Panel 1: Bike Garage & Customization -->
+    <section id="panelGarage" hidden class="flex flex-col gap-md md:max-w-3xl md:mx-auto md:w-full">
+      <!-- Live 3D Bike Turntable Preview -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-md rounded-lg bg-asphalt text-light-on-primary border-2 border-light-outline-variant shadow-md flex flex-col gap-sm">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 id="previewBikeName" class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">RAPTOR 600</h2>
+            <span id="previewBikeTag" class="font-mono text-label-sm text-gold" data-design-text-token="label-sm">EQUIPPED • STREET SPORT</span>
+          </div>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center px-sm py-xs rounded-full bg-light-primary-container text-light-on-primary-container font-mono text-label-sm">
+            <span id="previewTopSpeed" data-design-text-token="label-sm">185 km/h</span>
+          </span>
+        </div>
+
+        <canvas id="bikePreviewCanvas" width="320" height="150" class="w-full h-36 rounded-md"></canvas>
+
+        <!-- Bike Stats Bars -->
+        <div class="grid grid-cols-3 gap-sm pt-xs">
+          <div class="flex flex-col gap-xs">
+            <span class="font-mono text-label-sm text-light-outline-variant" data-design-text-token="label-sm">SPEED</span>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container-high overflow-hidden">
+              <div id="statSpeed" class="h-full bg-light-primary rounded-full" style="width: 72%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-mono text-label-sm text-light-outline-variant" data-design-text-token="label-sm">HANDLING</span>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container-high overflow-hidden">
+              <div id="statHandling" class="h-full bg-light-secondary rounded-full" style="width: 78%;"></div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-mono text-label-sm text-light-outline-variant" data-design-text-token="label-sm">BOOST</span>
+            <div class="w-full h-2 rounded-full bg-dark-surface-container-high overflow-hidden">
+              <div id="statBoost" class="h-full bg-gold rounded-full" style="width: 65%;"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Select Bike Model -->
+      <div class="flex flex-col gap-xs">
+        <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Select Bike</h3>
+        <div id="bikeList" class="grid grid-cols-2 md:grid-cols-4 gap-sm"></div>
+      </div>
+
+      <!-- Paint & Livery Customization -->
+      <div class="flex flex-col gap-xs">
+        <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Paint Livery</h3>
+        <div id="colorSwatches" class="grid grid-cols-5 gap-sm"></div>
+      </div>
+
+      <!-- Bike Performance Upgrades -->
+      <div class="flex flex-col gap-xs">
+        <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Performance Tuning</h3>
+        <div id="tuningList" class="flex flex-col gap-sm"></div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Power-Up Shop & Upgrades -->
+    <section id="panelShop" class="flex flex-col gap-sm md:max-w-3xl md:mx-auto md:w-full">
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+        Upgrade power-up durations and effects for your 3D highway runs.
+      </p>
+      <div id="powerupList" class="flex flex-col gap-sm"></div>
+    </section>
+
+    <!-- Bottom Sticky Launch CTA -->
+    <footer class="mt-auto pt-sm md:max-w-3xl md:mx-auto md:w-full">
+      <a href="../apex-lane-race/ApexLaneRace.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg border-2 border-light-primary hover:bg-light-primary-container transition-colors duration-state-change active:scale-95">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_motorsports</span>
+        <span data-design-text-token="label-lg">Launch 3D Race</span>
+      </a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const DEFAULT_SAVE = {
+        coins: 500,
+        best: 0,
+        bikeId: 'raptor',
+        unlockedBikes: ['raptor'],
+        livery: '#C8102E',
+        tuning: { engine: 1, tires: 1 },
+        powerups: { speed: 1, double: 1, shield: 1, invis: 1 }
+      };
+
+      function loadSave() {
+        try {
+          const raw = localStorage.getItem('apex_lane_save');
+          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SAVE));
+          const parsed = JSON.parse(raw);
+          return Object.assign({}, DEFAULT_SAVE, parsed, {
+            tuning: Object.assign({}, DEFAULT_SAVE.tuning, parsed.tuning || {}),
+            powerups: Object.assign({}, DEFAULT_SAVE.powerups, parsed.powerups || {})
+          });
+        } catch (e) {
+          return JSON.parse(JSON.stringify(DEFAULT_SAVE));
+        }
+      }
+
+      function writeSave(data) {
+        try {
+          localStorage.setItem('apex_lane_save', JSON.stringify(data));
+        } catch (e) { /* ignore sandbox */ }
+      }
+
+      let save = loadSave();
+
+      const BIKES = [
+        { id: 'raptor', name: 'Raptor 600', tag: 'STREET SPORT', price: 0, speed: 70, handling: 80, boost: 65, topKmh: 185 },
+        { id: 'apex', name: 'Apex V4', tag: 'SUPERBIKE', price: 250, speed: 86, handling: 88, boost: 80, topKmh: 225 },
+        { id: 'phantom', name: 'Phantom RR', tag: 'HYPER GP', price: 600, speed: 98, handling: 94, boost: 95, topKmh: 265 },
+        { id: 'inferno', name: 'Inferno X1000', tag: 'PROTO HYPER', price: 950, speed: 100, handling: 98, boost: 100, topKmh: 295 }
+      ];
+
+      const LIVERIES = [
+        { name: 'Motorsport Red', hex: '#C8102E' },
+        { name: 'Signal Green', hex: '#00B140' },
+        { name: 'Telemetry Cyan', hex: '#006E87' },
+        { name: 'Solar Gold', hex: '#FFB800' },
+        { name: 'Stealth Carbon', hex: '#281717' }
+      ];
+
+      const TUNING_ITEMS = [
+        { key: 'engine', name: 'Turbo Engine', desc: '+12 km/h top speed per level', icon: 'speed', baseCost: 120 },
+        { key: 'tires', name: 'Grip Tires', desc: '+10% sharper lane steering', icon: 'tire_repair', baseCost: 100 }
+      ];
+
+      const POWERUP_ITEMS = [
+        { key: 'speed', name: 'Speed Booster', desc: 'Starts at 10s • +1.5s per level', icon: 'bolt', color: 'text-light-primary', baseCost: 150 },
+        { key: 'double', name: '2X Coin Point', desc: 'Starts at 10s • +2s per level', icon: 'stars', color: 'text-light-secondary', baseCost: 140 },
+        { key: 'shield', name: 'Energy Shield', desc: 'Starts at 10s • +2s per level', icon: 'shield', color: 'text-light-tertiary', baseCost: 160 },
+        { key: 'invis', name: 'Invisibility', desc: 'Starts at 8s • +1.5s per level', icon: 'visibility_off', color: 'text-light-on-surface', baseCost: 180 }
+      ];
+
+      // Tab Switching
+      const tabGarage = document.getElementById('tabGarage');
+      const tabShop = document.getElementById('tabShop');
+      const panelGarage = document.getElementById('panelGarage');
+      const panelShop = document.getElementById('panelShop');
+
+      tabGarage.addEventListener('click', () => {
+        panelGarage.hidden = false;
+        panelShop.hidden = true;
+        tabGarage.className = 'py-sm px-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
+        tabShop.className = 'py-sm px-md rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change';
+      });
+
+      tabShop.addEventListener('click', () => {
+        panelGarage.hidden = true;
+        panelShop.hidden = false;
+        tabShop.className = 'py-sm px-md rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change';
+        tabGarage.className = 'py-sm px-md rounded-sm bg-transparent text-light-on-surface-variant font-label text-label-lg hover:bg-light-surface-container-high transition-colors duration-state-change';
+      });
+
+      function renderAll() {
+        document.getElementById('coinBalance').textContent = String(save.coins);
+        const bike = BIKES.find(b => b.id === save.bikeId) || BIKES[0];
+
+        document.getElementById('previewBikeName').textContent = bike.name.toUpperCase();
+        document.getElementById('previewBikeTag').textContent = `EQUIPPED • ${bike.tag}`;
+        const bonusKmh = (save.tuning.engine - 1) * 12;
+        document.getElementById('previewTopSpeed').textContent = `${bike.topKmh + bonusKmh} km/h`;
+        document.getElementById('statSpeed').style.width = `${Math.min(100, bike.speed + (save.tuning.engine - 1) * 5)}%`;
+        document.getElementById('statHandling').style.width = `${Math.min(100, bike.handling + (save.tuning.tires - 1) * 5)}%`;
+        document.getElementById('statBoost').style.width = `${Math.min(100, bike.boost + (save.powerups.speed - 1) * 4)}%`;
+
+        // Render Bikes
+        const bikeList = document.getElementById('bikeList');
+        bikeList.innerHTML = '';
+        BIKES.forEach(b => {
+          const unlocked = save.unlockedBikes.includes(b.id);
+          const equipped = save.bikeId === b.id;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `p-sm rounded-md border-2 text-left flex flex-col gap-xs transition-colors duration-state-change ${
+            equipped
+              ? 'bg-light-primary-container text-light-on-primary-container border-light-primary'
+              : 'bg-light-surface-container-lowest text-light-on-surface border-light-outline-variant hover:border-light-primary'
+          }`;
+          btn.innerHTML = `
+            <span class="font-headline text-label-lg leading-tight" data-design-text-token="label-lg">${b.name}</span>
+            <span class="font-mono text-label-sm ${equipped ? 'text-light-on-primary-container' : 'text-light-on-surface-variant'}" data-design-text-token="label-sm">${
+              equipped ? 'EQUIPPED' : unlocked ? 'OWNED' : b.price + ' COINS'
+            }</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (unlocked) {
+              save.bikeId = b.id;
+              writeSave(save);
+              renderAll();
+            } else if (save.coins >= b.price) {
+              save.coins -= b.price;
+              save.unlockedBikes.push(b.id);
+              save.bikeId = b.id;
+              writeSave(save);
+              renderAll();
+            }
+          });
+          bikeList.appendChild(btn);
+        });
+
+        // Render Livery Swatches
+        const swatches = document.getElementById('colorSwatches');
+        swatches.innerHTML = '';
+        LIVERIES.forEach(lv => {
+          const active = save.livery === lv.hex;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.ariaLabel = lv.name;
+          btn.style.backgroundColor = lv.hex;
+          btn.className = `h-10 rounded-md border-2 transition-transform duration-state-change ${
+            active ? 'border-light-on-surface scale-105 shadow-md' : 'border-light-outline-variant opacity-85 hover:opacity-100'
+          }`;
+          btn.addEventListener('click', () => {
+            save.livery = lv.hex;
+            writeSave(save);
+            renderAll();
+          });
+          swatches.appendChild(btn);
+        });
+
+        // Render Tuning
+        const tuningList = document.getElementById('tuningList');
+        tuningList.innerHTML = '';
+        TUNING_ITEMS.forEach(item => {
+          const lvl = save.tuning[item.key] || 1;
+          const maxed = lvl >= 5;
+          const cost = item.baseCost * lvl;
+          const row = document.createElement('div');
+          row.className = 'p-md rounded-md bg-light-surface-container-lowest border-2 border-light-outline-variant flex items-center justify-between gap-sm';
+          row.innerHTML = `
+            <div class="flex items-center gap-sm">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">${item.icon}</span>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${item.name} • Lv ${lvl}/5</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${item.desc}</span>
+              </div>
+            </div>
+            <button type="button" ${maxed || save.coins < cost ? 'disabled' : ''} class="px-md py-xs rounded-md bg-light-secondary text-light-on-secondary font-mono text-label-sm disabled:opacity-40">
+              ${maxed ? 'MAX' : cost}
+            </button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            if (!maxed && save.coins >= cost) {
+              save.coins -= cost;
+              save.tuning[item.key] = lvl + 1;
+              writeSave(save);
+              renderAll();
+            }
+          });
+          tuningList.appendChild(row);
+        });
+
+        // Render Power-Up Shop
+        const powerupList = document.getElementById('powerupList');
+        powerupList.innerHTML = '';
+        POWERUP_ITEMS.forEach(item => {
+          const lvl = save.powerups[item.key] || 1;
+          const maxed = lvl >= 5;
+          const cost = item.baseCost * lvl;
+          const card = document.createElement('article');
+          card.className = 'p-md rounded-md bg-light-surface-container-lowest border-2 border-light-outline-variant flex items-center justify-between gap-sm';
+          card.innerHTML = `
+            <div class="flex items-center gap-sm">
+              <div class="w-10 h-10 rounded-md bg-light-surface-container-low flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md ${item.color}" aria-hidden="true">${item.icon}</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">${item.name} • Lv ${lvl}/5</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${item.desc}</span>
+              </div>
+            </div>
+            <button type="button" ${maxed || save.coins < cost ? 'disabled' : ''} class="px-md py-sm rounded-md bg-light-primary text-light-on-primary font-mono text-label-sm disabled:opacity-40">
+              ${maxed ? 'MAX' : cost + ' C'}
+            </button>
+          `;
+          card.querySelector('button').addEventListener('click', () => {
+            if (!maxed && save.coins >= cost) {
+              save.coins -= cost;
+              save.powerups[item.key] = lvl + 1;
+              writeSave(save);
+              renderAll();
+            }
+          });
+          powerupList.appendChild(card);
+        });
+      }
+
+      // Live 3D Turntable Bike Preview on Canvas
+      const pCanvas = document.getElementById('bikePreviewCanvas');
+      const pCtx = pCanvas.getContext('2d');
+      let angle = 0;
+
+      function drawPreview() {
+        angle += 0.018;
+        const w = pCanvas.width;
+        const h = pCanvas.height;
+        pCtx.clearRect(0, 0, w, h);
+
+        // Perspective turntable floor grid
+        pCtx.fillStyle = '#191C20';
+        pCtx.fillRect(0, 0, w, h);
+        pCtx.strokeStyle = 'rgba(255,255,255,0.08)';
+        pCtx.lineWidth = 1;
+        for (let i = 0; i < 8; i++) {
+          const y = 60 + i * 14;
+          pCtx.beginPath();
+          pCtx.moveTo(0, y);
+          pCtx.lineTo(w, y);
+          pCtx.stroke();
+        }
+
+        // Turntable disc
+        pCtx.save();
+        pCtx.translate(w / 2, h * 0.72);
+        pCtx.scale(1, 0.34);
+        pCtx.fillStyle = '#2C3138';
+        pCtx.beginPath();
+        pCtx.arc(0, 0, 105, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.strokeStyle = save.livery;
+        pCtx.lineWidth = 4;
+        pCtx.stroke();
+        pCtx.restore();
+
+        // 3D-projected side/quartering bike silhouette oscillating gently
+        const sway = Math.sin(angle) * 14;
+        pCtx.save();
+        pCtx.translate(w / 2 + sway * 0.3, h * 0.56);
+
+        // Rear & Front Tires
+        pCtx.fillStyle = '#0F172A';
+        pCtx.beginPath();
+        pCtx.arc(-48, 20, 20, 0, Math.PI * 2);
+        pCtx.arc(48, 20, 20, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.strokeStyle = save.livery;
+        pCtx.lineWidth = 3;
+        pCtx.beginPath();
+        pCtx.arc(-48, 20, 11, 0, Math.PI * 2);
+        pCtx.arc(48, 20, 11, 0, Math.PI * 2);
+        pCtx.stroke();
+
+        // Exhaust pipe
+        pCtx.fillStyle = '#9CA3AF';
+        pCtx.beginPath();
+        pCtx.roundRect(-56, 8, 36, 7, 3);
+        pCtx.fill();
+
+        // Main Fairing Body
+        pCtx.fillStyle = save.livery;
+        pCtx.beginPath();
+        pCtx.moveTo(-48, 4);
+        pCtx.lineTo(-10, -14);
+        pCtx.lineTo(36, -16);
+        pCtx.lineTo(54, 6);
+        pCtx.lineTo(24, 18);
+        pCtx.lineTo(-34, 14);
+        pCtx.closePath();
+        pCtx.fill();
+
+        // Windscreen
+        pCtx.fillStyle = '#111827';
+        pCtx.beginPath();
+        pCtx.moveTo(22, -14);
+        pCtx.lineTo(40, -28);
+        pCtx.lineTo(48, -10);
+        pCtx.closePath();
+        pCtx.fill();
+
+        // Headlight glow
+        pCtx.fillStyle = '#FEF08A';
+        pCtx.beginPath();
+        pCtx.ellipse(52, -2, 5, 7, 0.2, 0, Math.PI * 2);
+        pCtx.fill();
+
+        // Seat
+        pCtx.fillStyle = '#1F2937';
+        pCtx.beginPath();
+        pCtx.roundRect(-24, -14, 28, 8, 4);
+        pCtx.fill();
+
+        // Inferno X1000 Prototype Aero Winglet & Underglow
+        if (save.bikeId === 'inferno') {
+          pCtx.fillStyle = '#82D1ED';
+          pCtx.fillRect(-38, 22, 76, 3);
+          pCtx.fillStyle = save.livery;
+          pCtx.beginPath();
+          pCtx.moveTo(-48, 2);
+          pCtx.lineTo(-62, -16);
+          pCtx.lineTo(-42, -10);
+          pCtx.closePath();
+          pCtx.fill();
+        }
+
+        pCtx.restore();
+        requestAnimationFrame(drawPreview);
+      }
+
+      renderAll();
+      requestAnimationFrame(drawPreview);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Enter') {
+          window.location.href = '../apex-lane-race/ApexLaneRace.html';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
